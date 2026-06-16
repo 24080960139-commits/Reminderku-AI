@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ReminderKu AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/scheduler.css">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <span class="brand-icon">⏰</span>
+                <div>
+                    <h2>ReminderKu</h2>
+                    <span class="brand-sub">AI Study Planner</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <span class="icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="tambah-tugas.html" class="nav-item">
+                <span class="icon">➕</span>
+                <span>Tambah Tugas</span>
+            </a>
+            <a href="riwayat-ai.html" class="nav-item">
+                <span class="icon">📜</span>
+                <span>Riwayat AI</span>
+
+            <a href="chatbot.html" class="nav-item">
+                <span class="icon">💬</span>
+                <span>Konsultasi AI</span>
+            </a>
+            </a>
+            <a href="#" class="nav-item" onclick="loadProfile()">
+                <span class="icon">👤</span>
+                <span>Profil</span>
+            </a>
+        </nav>
+
+        <!-- Today's Schedule mini-panel di sidebar -->
+        <div class="sidebar-today">
+            <p class="sidebar-today-label">📅 Jadwal Hari Ini</p>
+            <div id="todaySchedulesContainer">
+                <p class="empty-schedule">Tidak ada jadwal hari ini.</p>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Navbar -->
+        <nav class="top-navbar">
+            <div class="navbar-left">
+                <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">☰</button>
+                <h3 id="pageTitle">Dashboard</h3>
+            </div>
+            <div class="navbar-right">
+                <div class="user-chip">
+                    <span class="user-avatar">👤</span>
+                    <span id="userName"></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-container">
+
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <h1>Selamat datang kembali! 👋</h1>
+                    <p>Pantau progres tugasmu dan atur jadwal pengerjaan dengan cerdas.</p>
+                </div>
+                <div class="hero-art">📚</div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <section class="stats-section">
+                <div class="stat-card stat-total">
+                    <div class="stat-icon-wrap">📋</div>
+                    <div class="stat-info">
+                        <p class="stat-label">Total Tugas</p>
+                        <p class="stat-value" id="totalTasks">0</p>
+                    </div>
+                    <div class="stat-glow"></div>
+                </div>
+
+                <div class="stat-card stat-completed">
+                    <div class="stat-icon-wrap">✅</div>
+                    <div class="stat-info">
+                        <p class="stat-label">Selesai</p>
+                        <p class="stat-value" id="completedTasks">0</p>
+                    </div>
+                    <div class="stat-glow"></div>
+                </div>
+
+                <div class="stat-card stat-pending">
+                    <div class="stat-icon-wrap">⏳</div>
+                    <div class="stat-info">
+                        <p class="stat-label">Belum Selesai</p>
+                        <p class="stat-value" id="pendingTasks">0</p>
+                    </div>
+                    <div class="stat-glow"></div>
+                </div>
+
+                <div class="stat-card stat-deadline">
+                    <div class="stat-icon-wrap">⏰</div>
+                    <div class="stat-info">
+                        <p class="stat-label">Deadline Terdekat</p>
+                        <p class="stat-value" id="nearestDeadline">-</p>
+                    </div>
+                    <div class="stat-glow"></div>
+                </div>
+            </section>
+
+            <!-- Progress Bar -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span>Progress Keseluruhan</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+                </div>
+            </div>
+
+            <!-- Tasks + Today Schedule side by side -->
+            <div class="content-grid">
+                <!-- Tasks Section -->
+                <section class="tasks-section">
+                    <div class="section-header">
+                        <h2>📌 Tugas Aktif</h2>
+                        <a href="tambah-tugas.html" class="btn-primary btn-sm">+ Tambah</a>
+                    </div>
+                    <div id="tasksContainer" class="tasks-list">
+                        <p class="empty-message">Belum ada tugas. Mulai dengan menambahkan tugas baru!</p>
+                    </div>
+                </section>
+
+                <!-- Upcoming Schedules -->
+                <section class="upcoming-section">
+                    <div class="section-header">
+                        <h2>🗓 Jadwal Mendatang</h2>
+                    </div>
+                    <div id="upcomingSchedulesContainer" class="upcoming-list">
+                        <p class="empty-schedule">Belum ada jadwal.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Recent AI Recommendations -->
+            <section class="recent-ai-section">
+                <div class="section-header">
+                    <h2>🤖 Rekomendasi AI Terbaru</h2>
+                    <a href="riwayat-ai.html" class="btn-secondary btn-sm">Lihat Semua</a>
+                </div>
+                <div id="aiRecommendationsContainer" class="recommendations-list">
+                    <p class="empty-message">Belum ada rekomendasi AI.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Profil Pengguna</h2>
+                <button class="close-btn" onclick="closeProfile()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-info">
+                    <div class="info-group">
+                        <label>Nama Lengkap:</label>
+                        <p id="profileNama">-</p>
+                    </div>
+                    <div class="info-group">
+                        <label>Email:</label>
+                        <p id="profileEmail">-</p>
+                    </div>
+                    <div class="info-group">
+                        <label>Total Tugas:</label>
+                        <p id="profileTotalTasks">0</p>
+                    </div>
+                    <div class="info-group">
+                        <label>Member Sejak:</label>
+                        <p id="profileJoinDate">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeProfile()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/task.js"></script>
+    <script src="js/scheduler.js"></script>
+    <script>
+        // Progress bar update setelah loadTasks
+        const _origRender = window.renderTasks;
+        window.renderTasks = function(tasks) {
+            _origRender && _origRender(tasks);
+            const total     = tasks.length;
+            const done      = tasks.filter(t => t.status === 'Selesai').length;
+            const pct       = total > 0 ? Math.round((done / total) * 100) : 0;
+            const bar       = document.getElementById('progressBar');
+            const label     = document.getElementById('progressPercent');
+            if (bar)   { bar.style.width = pct + '%'; }
+            if (label) { label.textContent = pct + '%'; }
+
+            // Upcoming schedules panel
+            renderUpcomingSchedules();
+        };
+
+        function renderUpcomingSchedules() {
+            const container = document.getElementById('upcomingSchedulesContainer');
+            if (!container) return;
+            const now = new Date();
+            const all = getSchedules()
+                .filter(s => new Date(s.startDate + 'T' + s.startTime) >= now)
+                .sort((a, b) => new Date(a.startDate + 'T' + a.startTime) - new Date(b.startDate + 'T' + b.startTime))
+                .slice(0, 5);
+
+            if (all.length === 0) {
+                container.innerHTML = '<p class="empty-schedule">Belum ada jadwal mendatang.</p>';
+                return;
+            }
+            container.innerHTML = all.map(s => `
+                <div class="upcoming-item">
+                    <div class="upcoming-dot"></div>
+                    <div class="upcoming-info">
+                        <p class="upcoming-task">${escapeHtml(s.taskName)}</p>
+                        <p class="upcoming-time">📅 ${s.startDate} &nbsp;🕐 ${s.startTime}${s.endTime ? '–' + s.endTime : ''}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# Ignore Node modules
+node_modules/
+package-lock.json
+yarn.lock
+
+# Ignore environment variables
+.env
+.env.local
+.env.*.local
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Ignore build outputs
+dist/
+build/
+out/
+
+# Ignore IDE settings
+.vscode
+.idea
+*.sublime-project
+*.sublime-workspace
+
+# Ignore OS specific
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Ignore test coverage
+coverage/
+.nyc_output/
+
+# Ignore temporary files
+tmp/
+temp/
+*.tmp

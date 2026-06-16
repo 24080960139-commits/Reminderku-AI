@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat AI - ReminderKu AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>ReminderKu AI</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="tambah-tugas.html" class="nav-item">
+                <span class="icon">➕</span>
+                <span>Tambah Tugas</span>
+            </a>
+            <a href="riwayat-ai.html" class="nav-item active">
+                <span class="icon">📜</span>
+                <span>Riwayat AI</span>
+            </a>
+            <a href="chatbot.html" class="nav-item">
+                <span class="icon">💬</span>
+                <span>Konsultasi AI</span>
+            </a>
+            <a href="#" class="nav-item" onclick="loadProfile()">
+                <span class="icon">👤</span>
+                <span>Profil</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Navbar -->
+        <nav class="top-navbar">
+            <div class="navbar-left">
+                <h3 id="pageTitle">Riwayat Rekomendasi AI</h3>
+            </div>
+            <div class="navbar-right">
+                <span id="userName"></span>
+            </div>
+        </nav>
+
+        <div class="history-container">
+            <!-- History List -->
+            <div id="historyContainer" class="history-list">
+                <p class="empty-message">Belum ada riwayat rekomendasi AI.</p>
+            </div>
+
+            <div id="message" class="message"></div>
+        </div>
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal hidden">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="detailTitle">Detail Rekomendasi AI</h2>
+                <button class="close-btn" onclick="closeDetailModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div id="detailContent" class="detail-content"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-danger" id="deleteHistoryBtn" onclick="deleteHistory()">
+                    🗑️ Hapus
+                </button>
+                <button class="btn-secondary" onclick="closeDetailModal()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+<div id="profileModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Profil Pengguna</h2>
+            <button class="close-btn" onclick="closeProfile()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="profile-info">
+                <div class="info-group">
+                    <label>Nama Lengkap:</label>
+                    <p id="profileNama">-</p>
+                </div>
+                <div class="info-group">
+                    <label>Email:</label>
+                    <p id="profileEmail">-</p>
+                </div>
+                <div class="info-group">
+                    <label>Total Tugas:</label>
+                    <p id="profileTotalTasks">0</p>
+                </div>
+                <div class="info-group">
+                    <label>Member Sejak:</label>
+                    <p id="profileJoinDate">-</p>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeProfile()">Tutup</button>
+        </div>
+    </div>
+</div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/ai.js"></script>
+</body>
+</html>

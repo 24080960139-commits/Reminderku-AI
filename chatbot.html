@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsultasi AI - ReminderKu AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body class="dashboard-page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>ReminderKu AI</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="icon">📊</span><span>Dashboard</span>
+            </a>
+            <a href="tambah-tugas.html" class="nav-item">
+                <span class="icon">➕</span><span>Tambah Tugas</span>
+            </a>
+            <a href="riwayat-ai.html" class="nav-item">
+                <span class="icon">📜</span><span>Riwayat AI</span>
+            </a>
+            <a href="chatbot.html" class="nav-item active">
+                <span class="icon">💬</span><span>Konsultasi AI</span>
+            </a>
+            <a href="#" class="nav-item" onclick="loadProfile(); return false;">
+                <span class="icon">👤</span><span>Profil</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <nav class="top-navbar">
+            <div class="navbar-left">
+                <h3 id="pageTitle">💬 Konsultasi AI</h3>
+            </div>
+            <div class="navbar-right">
+                <span id="userName"></span>
+            </div>
+        </nav>
+
+        <div class="chatbot-container">
+            <!-- Info Bar -->
+            <div class="chatbot-info-bar">
+                <span>🤖 AI mengetahui tugas aktif kamu secara otomatis</span>
+                <button class="btn-clear-chat" onclick="clearChat()">🗑️ Bersihkan Chat</button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-bubble ai">
+                    <div class="bubble-avatar">🤖</div>
+                    <div class="bubble-content">
+                        <p>Halo! Saya asisten AI ReminderKu. Saya sudah mengetahui tugas-tugas aktif kamu.</p>
+                        <p>Kamu bisa tanya apa saja seputar manajemen waktu dan tugas, misalnya:</p>
+                        <ul>
+                            <li>💡 "Tugas mana yang harus saya kerjakan duluan?"</li>
+                            <li>💡 "Bagaimana cara belajar efektif sebelum deadline?"</li>
+                            <li>💡 "Bantu saya buat jadwal belajar minggu ini"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-area">
+                <div class="chat-input-wrapper">
+                    <textarea
+                        id="chatInput"
+                        class="chat-input"
+                        placeholder="Ketik pertanyaan kamu di sini..."
+                        rows="1"
+                        onkeydown="handleChatKey(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button class="chat-send-btn" id="sendBtn" onclick="sendMessage()">
+                        ➤
+                    </button>
+                </div>
+                <p class="chat-hint">Enter untuk kirim • Shift+Enter untuk baris baru</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Profil Pengguna</h2>
+                <button class="close-btn" onclick="closeProfile()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-info">
+                    <div class="info-group">
+                        <label>Nama Lengkap:</label>
+                        <p id="profileNama">-</p>
+                    </div>
+                    <div class="info-group">
+                        <label>Email:</label>
+                        <p id="profileEmail">-</p>
+                    </div>
+                    <div class="info-group">
+                        <label>Total Tugas:</label>
+                        <p id="profileTotalTasks">0</p>
+                    </div>
+                    <div class="info-group">
+                        <label>Member Sejak:</label>
+                        <p id="profileJoinDate">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeProfile()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

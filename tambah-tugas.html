@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Tugas - ReminderKu AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>ReminderKu AI</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="tambah-tugas.html" class="nav-item active">
+                <span class="icon">➕</span>
+                <span>Tambah Tugas</span>
+            </a>
+            <a href="riwayat-ai.html" class="nav-item">
+                <span class="icon">📜</span>
+                <span>Riwayat AI</span>
+            </a>
+            <a href="chatbot.html" class="nav-item">
+                <span class="icon">💬</span>
+                <span>Konsultasi AI</span>
+            </a>
+            <a href="#" class="nav-item" onclick="loadProfile()">
+                <span class="icon">👤</span>
+                <span>Profil</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Navbar -->
+        <nav class="top-navbar">
+            <div class="navbar-left">
+                <h3 id="pageTitle">Tambah Tugas Baru</h3>
+            </div>
+            <div class="navbar-right">
+                <span id="userName"></span>
+            </div>
+        </nav>
+
+        <div class="form-container">
+            <div class="form-card">
+                <form id="taskForm" class="task-form">
+                    <!-- Nama Tugas -->
+                    <div class="form-group">
+                        <label for="namaTugas">Nama Tugas *</label>
+                        <input type="text" id="namaTugas" name="namaTugas" placeholder="Masukkan nama tugas" required>
+                        <span class="error-message" id="namaTugasError"></span>
+                    </div>
+
+                    <!-- Mata Kuliah -->
+                    <div class="form-group">
+                        <label for="mataKuliah">Mata Kuliah *</label>
+                        <input type="text" id="mataKuliah" name="mataKuliah" placeholder="Masukkan mata kuliah" required>
+                        <span class="error-message" id="mataKuliahError"></span>
+                    </div>
+
+                    <!-- Deskripsi -->
+                    <div class="form-group">
+                        <label for="deskripsi">Deskripsi</label>
+                        <textarea id="deskripsi" name="deskripsi" placeholder="Jelaskan detail tugas (opsional)" rows="4"></textarea>
+                    </div>
+
+                    <!-- Deadline -->
+                    <div class="form-group">
+                        <label for="deadline">Deadline *</label>
+                        <input type="date" id="deadline" name="deadline" required>
+                        <span class="error-message" id="deadlineError"></span>
+                    </div>
+
+                    <!-- Tingkat Kesulitan -->
+                    <div class="form-group">
+                        <label for="kesulitan">Tingkat Kesulitan *</label>
+                        <select id="kesulitan" name="kesulitan" required>
+                            <option value="">Pilih tingkat kesulitan</option>
+                            <option value="Mudah">Mudah</option>
+                            <option value="Sedang">Sedang</option>
+                            <option value="Sulit">Sulit</option>
+                        </select>
+                        <span class="error-message" id="kesulitanError"></span>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Simpan Tugas</button>
+                        <a href="dashboard.html" class="btn-secondary">Batal</a>
+                    </div>
+                </form>
+
+                <div id="message" class="message"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Profile Modal -->
+<div id="profileModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Profil Pengguna</h2>
+            <button class="close-btn" onclick="closeProfile()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="profile-info">
+                <div class="info-group">
+                    <label>Nama Lengkap:</label>
+                    <p id="profileNama">-</p>
+                </div>
+                <div class="info-group">
+                    <label>Email:</label>
+                    <p id="profileEmail">-</p>
+                </div>
+                <div class="info-group">
+                    <label>Total Tugas:</label>
+                    <p id="profileTotalTasks">0</p>
+                </div>
+                <div class="info-group">
+                    <label>Member Sejak:</label>
+                    <p id="profileJoinDate">-</p>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeProfile()">Tutup</button>
+        </div>
+    </div>
+</div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/task.js"></script>
+</body>
+</html>

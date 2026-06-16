@@ -1,0 +1,28 @@
+{
+  "name": "reminderku-ai",
+  "version": "1.0.0",
+  "description": "Aplikasi manajemen tugas berbasis AI untuk mahasiswa",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "cd backend && npm start",
+    "dev": "cd backend && npm run dev",
+    "install-deps": "cd backend && npm install",
+    "setup-db": "mysql -u root -p < database/reminderku.sql"
+  },
+  "keywords": [
+    "task-management",
+    "ai",
+    "education",
+    "groq",
+    "mahasiswa"
+  ],
+  "author": "ReminderKu Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/reminderku-ai"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/reminderku-ai/issues"
+  }
+}

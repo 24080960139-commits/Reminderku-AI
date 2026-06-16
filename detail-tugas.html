@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Tugas - ReminderKu AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/scheduler.css">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <span class="brand-icon">⏰</span>
+                <div>
+                    <h2>ReminderKu</h2>
+                    <span class="brand-sub">AI Study Planner</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="tambah-tugas.html" class="nav-item">
+                <span class="icon">➕</span>
+                <span>Tambah Tugas</span>
+            </a>
+            <a href="riwayat-ai.html" class="nav-item">
+                <span class="icon">📜</span>
+                <span>Riwayat AI</span>
+            </a>
+            <a href="chatbot.html" class="nav-item">
+                <span class="icon">💬</span>
+                <span>Konsultasi AI</span>
+            </a>
+            <a href="#" class="nav-item" onclick="loadProfile()">
+                <span class="icon">👤</span>
+                <span>Profil</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-today">
+            <p class="sidebar-today-label">📅 Jadwal Hari Ini</p>
+            <div id="todaySchedulesContainer">
+                <p class="empty-schedule">Tidak ada jadwal hari ini.</p>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Navbar -->
+        <nav class="top-navbar">
+            <div class="navbar-left">
+                <button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('active')">☰</button>
+                <h3 id="pageTitle">Detail Tugas</h3>
+            </div>
+            <div class="navbar-right">
+                <div class="user-chip">
+                    <span class="user-avatar">👤</span>
+                    <span id="userName"></span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="detail-container">
+
+            <!-- Task Details -->
+            <div class="detail-card">
+                <div class="detail-header">
+                    <h2 id="taskName"></h2>
+                    <span id="taskStatus" class="status-badge"></span>
+                </div>
+
+                <div class="detail-body">
+                    <div class="detail-group">
+                        <label>Mata Kuliah</label>
+                        <p id="taskMataKuliah"></p>
+                    </div>
+                    <div class="detail-group">
+                        <label>Deskripsi</label>
+                        <p id="taskDeskripsi"></p>
+                    </div>
+                    <div class="detail-grid">
+                        <div class="detail-group">
+                            <label>Deadline</label>
+                            <p id="taskDeadline"></p>
+                        </div>
+                        <div class="detail-group">
+                            <label>Tingkat Kesulitan</label>
+                            <p id="taskKesulitan"></p>
+                        </div>
+                        <div class="detail-group">
+                            <label>Status</label>
+                            <p id="taskStatusText"></p>
+                        </div>
+                        <div class="detail-group">
+                            <label>Dibuat</label>
+                            <p id="taskCreated"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-actions">
+                    <button class="btn-primary" id="generateAIBtn" onclick="generateAIRecommendation()">
+                        🤖 Generate Jadwal AI
+                    </button>
+                    <button class="btn-schedule" id="addScheduleBtn">
+                        📅 Atur Jadwal
+                    </button>
+                    <button class="btn-secondary" id="editBtn" onclick="editTask()">
+                        ✏️ Edit
+                    </button>
+                    <button class="btn-success" id="completeBtn" onclick="completeTask()">
+                        ✅ Tandai Selesai
+                    </button>
+                    <button class="btn-danger" id="deleteBtn" onclick="deleteTask()">
+                        🗑️ Hapus
+                    </button>
+                </div>
+            </div>
+
+            <!-- SECTION JADWAL PENGERJAAN -->
+            <section class="schedule-section">
+                <div class="section-header">
+                    <h2>📅 Jadwal Pengerjaan</h2>
+                </div>
+                <div id="scheduleListContainer" class="schedule-list">
+                    <p class="empty-schedule">Belum ada jadwal pengerjaan. Klik "Atur Jadwal" untuk menambahkan.</p>
+                </div>
+            </section>
+
+            <!-- AI Recommendation Result -->
+            <div id="aiResultContainer" class="detail-card hidden">
+                <div class="detail-header">
+                    <h2>🤖 Rekomendasi AI</h2>
+                </div>
+                <div class="detail-body">
+                    <div id="aiResult" class="ai-result"></div>
+                </div>
+            </div>
+
+            <div id="message" class="message"></div>
+        </div>
+    </main>
+
+    <!-- Edit Task Modal -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Tugas</h2>
+                <button class="close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editForm" class="task-form">
+                <div class="form-group">
+                    <label for="editNamaTugas">Nama Tugas *</label>
+                    <input type="text" id="editNamaTugas" required>
+                </div>
+                <div class="form-group">
+                    <label for="editMataKuliah">Mata Kuliah *</label>
+                    <input type="text" id="editMataKuliah" required>
+                </div>
+                <div class="form-group">
+                    <label for="editDeskripsi">Deskripsi</label>
+                    <textarea id="editDeskripsi" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editDeadline">Deadline *</label>
+                    <input type="date" id="editDeadline" required>
+                </div>
+                <div class="form-group">
+                    <label for="editKesulitan">Tingkat Kesulitan *</label>
+                    <select id="editKesulitan" required>
+                        <option value="Mudah">Mudah</option>
+                        <option value="Sedang">Sedang</option>
+                        <option value="Sulit">Sulit</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn-primary">Simpan Perubahan</button>
+                    <button type="button" class="btn-secondary" onclick="closeEditModal()">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+<div id="profileModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Profil Pengguna</h2>
+            <button class="close-btn" onclick="closeProfile()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="profile-info">
+                <div class="info-group">
+                    <label>Nama Lengkap:</label>
+                    <p id="profileNama">-</p>
+                </div>
+                <div class="info-group">
+                    <label>Email:</label>
+                    <p id="profileEmail">-</p>
+                </div>
+                <div class="info-group">
+                    <label>Total Tugas:</label>
+                    <p id="profileTotalTasks">0</p>
+                </div>
+                <div class="info-group">
+                    <label>Member Sejak:</label>
+                    <p id="profileJoinDate">-</p>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeProfile()">Tutup</button>
+        </div>
+    </div>
+</div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/task.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/scheduler.js"></script>
+    <script>
+        // Setelah loadTaskDetail selesai, pasang tombol Atur Jadwal + render list jadwal
+        const _origLoadDetail = window.loadTaskDetail;
+        window.loadTaskDetail = async function () {
+            await _origLoadDetail();
+            if (window.currentTask) {
+                renderScheduleList(window.currentTask.id);
+                const btn = document.getElementById('addScheduleBtn');
+                if (btn) {
+                    btn.onclick = () => openAddScheduleModal(
+                        window.currentTask.id,
+                        window.currentTask.nama_tugas,
+                        window.currentTask.deadline
+                    );
+                }
+            }
+        };
+    </script>
+</body>
+</html>
